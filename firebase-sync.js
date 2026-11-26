@@ -160,3 +160,25 @@ export function startAdmin(src) {
     addLogoutButton();
   });
 }
+
+export function ready() {
+  return new Promise(resolve => {
+    let started = false;
+
+    onAuthStateChanged(auth, async user => {
+      if (!user) {
+        showLogin();
+        return;
+      }
+
+      hideLogin();
+      if (started) return;
+      started = true;
+
+      await pullAll(true);
+      enableMirror();
+      addLogoutButton();
+      resolve();
+    });
+  });
+}
