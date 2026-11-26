@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">S</div>
+                <div>
+                    <h2>Portfolio<span>.</span></h2>
+                    <p>ADMIN PANEL</p>
+                </div>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="navigation">
+                <button class="nav-item active" data-page="overview">
+                    <span class="nav-icon">▦</span>
+                    Overview
+                </button>
+
+                <button class="nav-item" data-page="sections">
+                    <span class="nav-icon">▤</span>
+                    Manage Sections
+                </button>
+
+                <button class="nav-item" data-page="projects">
+                    <span class="nav-icon">◇</span>
+                    Projects
+                </button>
+
+                <button class="nav-item" data-page="skillsManager">
+                    <span class="nav-icon">⌘</span>
+                    Skills
+                </button>
+                <button class="nav-item" data-page="research">
+                    <span class="nav-icon">📚</span>
+                    Thesis & Research
+                </button>
+
+                <button class="nav-item" data-page="education">
+                    <span class="nav-icon">▧</span>
+                    Education
+                </button>
+
+                <button class="nav-item" data-page="certificates">
+                    <span class="nav-icon">♧</span>
+                    Certificates
+                </button>
+                
+
+                <button
+                    class="nav-item"
+                    type="button"
+                    onclick="window.location.href='hero-image.html'">
+                    <span class="nav-icon">🖼</span>
+                    Hero Image
+                </button>
+
+
+                <button class="nav-item" data-page="settings">
+                    <span class="nav-icon">⚙</span>
+                    Settings
+                </button>
+                
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="admin-profile">
+                    <div class="avatar">A</div>
+                    <div class="profile-info">
+                        <strong>Administrator</strong>
+                        <span>Frontend preview</span>
+                    </div>
+                    <span class="profile-menu">•••</span>
+                </div>
+
+                <button class="view-site" id="viewSiteBtn">
+                    ↗ &nbsp; View Portfolio
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle"
+                        aria-label="Toggle sidebar">☰</button>
+
+                    <div>
+                        <p class="breadcrumb">Workspace / <span id="breadcrumbPage">Overview</span></p>
+                        <h1 id="pageTitle">Dashboard Overview</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="preview-badge">
+                        <span class="status-dot"></span>
+                        Frontend Preview
+                    </span>
+
+                    <button class="theme-toggle" id="themeToggle"
+                        aria-label="Toggle dashboard theme">☼</button>
+                </div>
+            </header>
+
+            <div class="page-content">
+
+                <!-- Overview Page -->
+                <section class="page active" id="overviewPage">
+
+                    <div class="welcome-row">
+                        <div>
+                            <h2>Welcome back! 👋</h2>
+                            <p>Manage your portfolio content from one place.</p>
+                        </div>
+
+                        <button class="primary-btn" id="quickAddBtn">
+                            <span>＋</span> Add Section
+                        </button>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Total Sections</span>
+                                <span class="stat-icon purple">▤</span>
+                            </div>
+                            <h3 id="totalSections">6</h3>
+                            <p>Your portfolio sections</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Projects</span>
+                                <span class="stat-icon blue">◇</span>
+                            </div>
+                            <h3 id="totalProjects">0</h3>
+                            <p>Projects added</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Skills</span>
+                                <span class="stat-icon green">⌘</span>
+                            </div>
+                            <h3 id="totalSkills">0</h3>
+                            <p>Skills added</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Visible Sections</span>
+                                <span class="stat-icon orange">◉</span>
+                            </div>
+                            <h3 id="visibleSections">6</h3>
+                            <p>Shown in the preview</p>
+                        </article>
+
+                    </div>
+
+                    <!-- Section Management -->
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>Your Portfolio Sections</h2>
+                                <p>Manage what appears on your portfolio.</p>
+                            </div>
+
+                            <button class="secondary-btn" id="manageAllBtn">
+                                Manage All →
+                            </button>
+                        </div>
+
+                        <div class="section-list" id="overviewSectionList">
+
+                            <article class="section-row">
+                                <div class="section-symbol">⌂</div>
+                                <div class="section-details">
+                                    <h3>About Me</h3>
+                                    <p>Introduction and personal information</p>
+                                </div>
+                                <span class="visibility visible">● Visible</span>
+                                <button class="edit-btn" data-edit="about">Edit</button>
+                            </article>
+
+                            <article class="section-row">
+                                <div class="section-symbol">◇</div>
+                                <div class="section-details">
+                                    <h3>Projects</h3>
+                                    <p>Your work and personal projects</p>
+                                </div>
+                                <span class="visibility visible">● Visible</span>
+                                <button class="edit-btn" data-edit="projects">Edit</button>
+                            </article>
+
+                            <article class="section-row">
+                                <div class="section-symbol">⌘</div>
+                                <div class="section-details">
+                                    <h3>Skills</h3>
+                                    <p>Technologies and abilities</p>
+                                </div>
+                                <span class="visibility visible">● Visible</span>
+                                <button class="edit-btn" data-edit="skills">Edit</button>
+                            </article>
+
+                            <article class="section-row">
+                                <div class="section-symbol">▧</div>
+                                <div class="section-details">
+                                    <h3>Education</h3>
+                                    <p>Academic background</p>
+                                </div>
+                                <span class="visibility visible">● Visible</span>
+                                <button class="edit-btn" data-edit="education">Edit</button>
+                            </article>
+
+                            <article class="section-row">
+                                <div class="section-symbol">♧</div>
+                                <div class="section-details">
+                                    <h3>Certificates</h3>
+                                    <p>Achievements and certifications</p>
+                                </div>
+                                <span class="visibility visible">● Visible</span>
+                                <button class="edit-btn" data-edit="certificates">Edit</button>
+                            </article>
+
+                            <article class="section-row">
+                                <div class="section-symbol">✉</div>
+                                <div class="section-details">
+                                    <h3>Contact</h3>
+                                    <p>Ways to get in touch</p>
+                                </div>
+                                <span class="visibility visible">● Visible</span>
+                                <button class="edit-btn" data-edit="contact">Edit</button>
+                            </article>
+
+                        </div>
+                    </div>
+
+                    <p class="footer-note">
+                        Portfolio Admin · Frontend demonstration
+                    </p>
+
+                </section>
+
+                <!-- Manage Sections Page -->
+                <section class="page" id="sectionsPage">
+
+                    <div class="page-heading">
+                        <div>
+                            <h2>Manage Sections</h2>
+                            <p>Create, edit, reorder, or hide portfolio sections.</p>
+                        </div>
+
+                        <button class="primary-btn" id="addSectionBtn">
+                            ＋ New Section
+                        </button>
+                    </div>
+
+                    <div class="notice">
+                        <span>ⓘ</span>
+                        <p>
+                            This is a frontend preview. Changes will be saved
+                            in this browser after we implement local storage.
+                            Online publishing will be connected later.
+                        </p>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>All Sections</h2>
+                                <p>Control the sections in your portfolio.</p>
+                            </div>
+                            <span class="count-badge" id="sectionCount">6 sections</span>
+                        </div>
+
+                        <div class="section-list" id="allSectionsList">
+                            <!-- JavaScript will render sections here -->
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Manage Skills Page -->
+                <section class="page" id="skillsManagerPage">
+
+                    <div class="page-heading">
+                        <div>
+                            <h2>Manage Skills</h2>
+                            <p>Create skill categories and add skills under each category.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Add Skill Category</h2>
+                                <p>Examples: Networking, Programming, Operating Systems.</p>
+                            </div>
+                        </div>
+
+                        <form id="skillCategoryForm" class="settings-form">
+                            <div class="form-group">
+                                <label for="skillCategoryName">Category Name</label>
+                                <input
+                                    type="text"
+                                    id="skillCategoryName"
+                                    placeholder="e.g. Networking"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="skillCategoryIcon">Category Icon (emoji)</label>
+                                <input
+                                    type="text"
+                                    id="skillCategoryIcon"
+                                    placeholder="e.g. 🌐"
+                                    value="💻"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="categorySkills">Skills</label>
+                                <textarea
+                                    id="categorySkills"
+                                    rows="3"
+                                    placeholder="CCNA, MTCNA, RHSCNA, OLT"
+                                    required
+                                ></textarea>
+                                <small>Separate each skill with a comma.</small>
+                            </div>
+
+                            <button type="submit" class="primary-btn">
+                                + Add Category
+                            </button>
+                        </form>
+                        <div id="skillCategoriesList"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Your Skill Categories</h2>
+                                <p>Edit or remove categories and individual skills here.</p>
+                            </div>
+                        </div>
+
+                        <div id="skillCategoriesList" class="section-list">
+                            <!-- Categories will be rendered by JavaScript -->
+                        </div>
+                    </div>
+
+                </section>
+                
+                </section>
+
+                <!-- Thesis & Research Manager -->
+                <section class="page" id="researchPage">
+
+                    <div class="page-heading">
+                        <div>
+                            <h2>Thesis &amp; Research</h2>
+                            <p>Manage your thesis, research papers, and publications.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Add Research Entry</h2>
+                                <p>Enter the details of your academic work.</p>
+                            </div>
+                        </div>
+
+                        <form id="researchForm" class="settings-form">
+
+                            <div class="form-group">
+                                <label for="researchTitle">Research Title *</label>
+                                <input type="text" id="researchTitle"
+                                    placeholder="Enter your thesis or research title"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="researchType">Research Type</label>
+                                <select id="researchType">
+                                    <option value="Thesis">Thesis</option>
+                                    <option value="Research Paper">Research Paper</option>
+                                    <option value="Publication">Publication</option>
+                                    <option value="Research Project">Research Project</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="researchYear">Year</label>
+                                <input type="number" id="researchYear"
+                                    placeholder="e.g. 2026" min="1900" max="2100">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="researchInstitution">Institution / Department</label>
+                                <input type="text" id="researchInstitution"
+                                    placeholder="University or department">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="researchSupervisor">Supervisor / Co-authors</label>
+                                <input type="text" id="researchSupervisor"
+                                    placeholder="Names of supervisor or collaborators">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="researchAbstract">Abstract / Description *</label>
+                                <textarea id="researchAbstract" rows="5"
+                                    placeholder="Describe your research and its findings..."
+                                    required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="researchKeywords">Keywords</label>
+                                <input type="text" id="researchKeywords"
+                                    placeholder="Networking, AI, Data Science">
+                                <small>Separate keywords with commas.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="researchPaperUrl">Paper / PDF URL</label>
+                                <input type="url" id="researchPaperUrl"
+                                    placeholder="https://...">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="researchProjectUrl">Publication / Repository URL</label>
+                                <input type="url" id="researchProjectUrl"
+                                    placeholder="https://...">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="researchImageUrl">Cover Image URL</label>
+                                <input type="url" id="researchImageUrl"
+                                    placeholder="https://...">
+                            </div>
+
+                            <button type="submit" class="primary-btn">
+                                + Save Research
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Your Research Entries</h2>
+                                <p>Edit or delete saved research entries.</p>
+                            </div>
+                        </div>
+
+                        <div id="researchEntriesList" class="section-list">
+                            <!-- Research entries will be rendered here -->
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Content Editor Page -->
+                <section class="page" id="editorPage">
+
+                    <div class="page-heading">
+                        <div>
+                            <h2 id="editorHeading">Edit Section</h2>
+                            <p>Update your section's title and content.</p>
+                        </div>
+
+                        <button class="secondary-btn" id="backToSectionsBtn">
+                            ← Back to Sections
+                        </button>
+                    </div>
+
+                    <div class="editor-layout">
+
+                        <div class="panel editor-panel">
+                            <form id="sectionForm">
+
+                                <input type="hidden" id="editingId">
+
+                                <div class="form-group">
+                                    <label for="sectionTitle">Section Title</label>
+                                    <input type="text" id="sectionTitle"
+                                        placeholder="e.g. My Journey" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="sectionSlug">Section ID</label>
+                                    <input type="text" id="sectionSlug"
+                                        placeholder="e.g. my-journey" required>
+                                    <small>Used to identify the section in your website.</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="sectionType">Section Category</label>
+                                    <select id="sectionType">
+                                        <option value="custom">Custom Section</option>
+                                        <option value="about">About Me</option>
+                                        <option value="projects">Projects</option>
+                                        <option value="skills">Skills</option>
+                                        <option value="education">Education</option>
+                                        <option value="certificates">Certificates</option>
+                                        <option value="contact">Contact</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="sectionContent">Section Content</label>
+                                    <textarea id="sectionContent" rows="7"
+                                        placeholder="Write your section content here..."></textarea>
+                                    <small>Paste a publicly accessible image URL. Leave blank if you don't need an image.</small>
+                                </div>
+                                
+<div class="form-group">
+    <label for="sectionImage">Section Image URL (optional)</label>
+    <input
+        type="url"
+        id="sectionImage"
+        placeholder="https://example.com/image.jpg"
+    >
+    <small>Paste a publicly accessible image URL. Leave blank if you don't need an image.</small>
+</div>
+
+<div class="form-group" id="sectionImagePreviewContainer" hidden>
+    <label>Image Preview</label>
+    <img
+        id="sectionImagePreview"
+        alt="Section image preview"
+        style="display:block; max-width:100%; max-height:240px; object-fit:contain; border-radius:12px;"
+    >
+</div>
+
+
+                                <div class="form-group">
+                                    <label for="sectionOrder">Display Order</label>
+                                    <input type="number" id="sectionOrder"
+                                        min="1" value="1">
+                                </div>
+
+                                <label class="switch-row">
+                                    <span>
+                                        <strong>Show this section</strong>
+                                        <small>Make the section visible in the preview.</small>
+                                    </span>
+                                    <input type="checkbox" id="sectionVisible" checked>
+                                </label>
+
+                                <div class="form-actions">
+                                    <button type="button" class="secondary-btn"
+                                        id="cancelEditBtn">Cancel</button>
+                                    <button type="submit" class="primary-btn">
+                                        Save Section
+                                    </button>
+                                </div>
+
+                            </form>
+                        </div>
+
+                        <aside class="panel preview-panel">
+                            <h3>Section Preview</h3>
+                            <p class="preview-caption">Preview of your content</p>
+
+                            <div class="preview-card">
+                                <span class="preview-label">PORTFOLIO SECTION</span>
+                                <h2 id="previewTitle">Section Title</h2>
+                                <p id="previewContent">
+                                    Your section content will appear here.
+                                </p>
+                            </div>
+                        </aside>
+
+                    </div>
+
+                </section>
+
+                
+                <!-- Projects Manager -->
+                <section class="page" id="projectsPage">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Project Manager</h2>
+                                <p>Manage your project titles, descriptions, images, and links.</p>
+                            </div>
+                            <button class="primary-btn" id="addProjectBtn">
+                                ＋ Add Project
+                            </button>
+                        </div>
+
+                        <div id="projectFormContainer" hidden>
+                            <form id="projectForm">
+                                <input type="hidden" id="projectId">
+
+                                <div class="form-group">
+                                    <label for="projectTitle">Project Title</label>
+                                    <input id="projectTitle" type="text"
+                                        placeholder="My Portfolio Website" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="projectDescription">Description</label>
+                                    <textarea id="projectDescription" rows="4"
+                                            placeholder="Describe your project..." required></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="projectImage">Project Image URL (optional)</label>
+                                    <input id="projectImage" type="url"
+                                        placeholder="https://example.com/image.jpg">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="projectLink">Project Link (optional)</label>
+                                    <input id="projectLink" type="url"
+                                        placeholder="https://example.com">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="projectGithub">GitHub Link (optional)</label>
+                                    <input id="projectGithub" type="url"
+                                        placeholder="https://github.com/username/project">
+                                </div>
+
+                                <button type="submit" class="primary-btn">Save Project</button>
+                                <button type="button" class="secondary-btn" id="cancelProjectBtn">
+                                    Cancel
+                                </button>
+                            </form>
+                        </div>
+
+                        <div id="projectsList">
+                            <p>No projects added yet.</p>
+                        </div>
+                    </div>
+                </section>
+
+
+                <section class="page" id="skillsPage">
+                    <div class="panel empty-state">
+                        <div class="empty-icon">⌘</div>
+                        <h2>Skills Manager</h2>
+                        <p>Add and organize the skills you want to display.</p>
+                        <button class="primary-btn" data-placeholder="skills">
+                            ＋ Add Skill
+                        </button>
+                    </div>
+                </section>
+
+
+                <section class="page" id="educationPage">
+                    <div class="page-header">
+                        <div>
+                            <h2>Education Manager</h2>
+                            <p>Manage your academic background.</p>
+                        </div>
+
+                        <button class="primary-btn" id="addEducationBtn" type="button">
+                            ＋ Add Education
+                        </button>
+                    </div>
+
+                    <div class="panel" id="educationFormContainer" hidden>
+                        <h3 id="educationFormTitle">Add Education</h3>
+
+                        <form id="educationForm">
+                            <input type="hidden" id="educationId">
+
+                            <div class="form-group">
+                                <label for="degreeName">Degree Name *</label>
+                                <input
+                                    type="text"
+                                    id="degreeName"
+                                    placeholder="e.g. BSc in Computer Science"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="instituteName">Institute Name *</label>
+                                <input
+                                    type="text"
+                                    id="instituteName"
+                                    placeholder="e.g. University Name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="educationYearFrom">Journey Year — From *</label>
+                                <input
+                                    type="number"
+                                    id="educationYearFrom"
+                                    placeholder="e.g. 2023"
+                                    min="1900"
+                                    max="2100"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="educationYearTo">Journey Year — To *</label>
+                                <input
+                                    type="text"
+                                    id="educationYearTo"
+                                    placeholder="e.g. 2027 or Present"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="educationGrade">CGPA / GPA (Optional)</label>
+                                <input
+                                    type="text"
+                                    id="educationGrade"
+                                    placeholder="e.g. 3.75 / 4.00"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="educationDescription">Description (Optional)</label>
+                                <textarea
+                                    id="educationDescription"
+                                    rows="4"
+                                    placeholder="Describe your studies or academic achievements."
+                                ></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="educationLogo">Institution Logo (Optional)</label>
+                                <input
+                                    type="url"
+                                    id="educationLogo"
+                                    placeholder="Paste an image URL"
+                                >
+                                <small>Use a publicly accessible image URL.</small>
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="primary-btn" type="submit">
+                                    Save Education
+                                </button>
+
+                                <button
+                                    class="secondary-btn"
+                                    type="button"
+                                    id="cancelEducationBtn"
+                                >
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Your Education</h3>
+                        <div id="educationList">
+                            <p>No education entries added yet.</p>
+                        </div>
+                    </div>
+                </section>
+
+
+                <section class="page" id="certificatesPage">
+                    <div class="panel empty-state">
+                        <div class="empty-icon">♧</div>
+                        <h2>Certificates Manager</h2>
+                        <p>Manage certificate titles and descriptions.</p>
+                        <button class="primary-btn" data-placeholder="certificates">
+                            ＋ Add Certificate
+                        </button>
+                    </div>
+                </section>
+
+                
+                <section class="page" id="settingsPage">
+                    <div class="page-header">
+                        <div>
+                            <h2>Portfolio Appearance</h2>
+                            <p>Customize your portfolio's colors and appearance.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Theme Colors</h3>
+                        <p>Choose colors for your public portfolio.</p>
+
+                        <form id="portfolioColorsForm">
+                            <div class="form-group">
+                                <label for="portfolioBackground">Background Color</label>
+                                <input type="color" id="portfolioBackground"
+                                    value="#0b1120">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="portfolioText">Text Color</label>
+                                <input type="color" id="portfolioText"
+                                    value="#f8fafc">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="portfolioAccent">Accent Color</label>
+                                <input type="color" id="portfolioAccent"
+                                    value="#6366f1">
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="primary-btn">
+                                    Save Portfolio Colors
+                                </button>
+                                <button type="button" class="secondary-btn"
+                                        id="resetPortfolioColors">
+                                    Reset Colors
+                                </button>
+                            </div>
+                        </form>
+                        <!-- Dark and Light Mode Background Settings -->
+                        <div class="settings-card">
+                            <h3>Theme Background Settings</h3>
+                            <p>Choose a different background color for each portfolio theme.</p>
+
+                            <form id="themeBackgroundForm">
+                                <div class="form-group">
+                                    <label for="darkModeBackground">
+                                        Dark Mode Background
+                                    </label>
+                                    <input
+                                        type="color"
+                                        id="darkModeBackground"
+                                        value="#0b1120"
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="lightModeBackground">
+                                        Light Mode Background
+                                    </label>
+                                    <input
+                                        type="color"
+                                        id="lightModeBackground"
+                                        value="#ffffff"
+                                    >
+                                </div>
+
+                                <button type="submit">Save Theme Backgrounds</button>
+                                <button type="button" id="resetThemeBackgrounds">
+                                    Reset Defaults
+                                </button>
+
+                                <p id="themeBackgroundMessage" role="status"></p>
+                            </form>
+                        </div>
+
+                        <p id="portfolioColorsMessage" role="status"></p>
+                    </div>
+                    
+                    <!-- Existing Portfolio Appearance settings remain above -->
+
+                    <!-- Contact Settings -->
+                    <div class="panel" id="contactSettings">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Contact Settings</h2>
+                                <p>Manage the contact buttons on your public portfolio.</p>
+                            </div>
+                        </div>
+
+                        <form id="contactSettingsForm">
+                            <div class="form-group">
+                                <label for="contactEmail">Email Address</label>
+                                <input type="email" id="contactEmail"
+                                    placeholder="you@example.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactFacebook">Facebook Profile URL</label>
+                                <input type="url" id="contactFacebook"
+                                    placeholder="https://www.facebook.com/yourprofile">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactLinkedIn">LinkedIn Profile URL</label>
+                                <input type="url" id="contactLinkedIn"
+                                    placeholder="https://www.linkedin.com/in/yourprofile">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactWhatsApp">WhatsApp Number</label>
+                                <input type="tel" id="contactWhatsApp"
+                                    placeholder="8801XXXXXXXXX">
+                                <small>Include your country code, without + or spaces.</small>
+                            </div>
+
+                            <button type="submit" class="primary-btn">
+                                Save Contact Settings
+                            </button>
+
+                            <p id="contactSettingsMessage"
+                                role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+
+                </section>
+
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Add Section Modal -->
+    <div class="modal-overlay" id="sectionModal" aria-hidden="true">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h2>Create a Section</h2>
+                    <p>Add a new section to your portfolio.</p>
+                </div>
+                <button class="modal-close" id="closeModalBtn"
+                    aria-label="Close dialog">×</button>
+            </div>
+
+            <form id="addSectionForm">
+                
+                
+
+                <div class="form-group">
+                    <label for="newSectionContent">Description</label>
+                    <textarea id="newSectionContent" rows="4"
+                        placeholder="What will this section contain?"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn"
+                        id="dismissModalBtn">Cancel</button>
+                    <button type="submit" class="primary-btn">Create Section</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script type="module">
+    import { startAdmin } from "../firebase-sync.js";
+    startAdmin("admin.js");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero Image Settings</title>
+    <link rel="stylesheet" href="admin.css">
+    <style>
+        body {
+            padding: 35px;
+        }
+
+        .image-settings {
+            max-width: 700px;
+            margin: 30px auto;
+        }
+
+        .image-settings input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 12px 0;
+        }
+
+        #heroPreview {
+            margin: 20px 0;
+            min-height: 100px;
+        }
+
+        #heroPreview img {
+            max-width: 100%;
+            max-height: 350px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="image-settings">
+        <button onclick="window.location.href='index.html'">
+            ← Back to Dashboard
+        </button>
+
+        <h1>Hero Image Settings</h1>
+        <p>Change the main image on your portfolio.</p>
+
+
+
+        <form id="heroForm">
+            <label for="heroFile">Choose a photo from your computer</label>
+            <input
+                type="file"
+                id="heroFile"
+                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+            >
+
+            <p>Or use an image URL:</p>
+            <label for="heroUrl">Image URL</label>
+            <input
+                type="url"
+                id="heroUrl"
+                placeholder="https://example.com/my-photo.jpg"
+            >
+
+            <div id="heroPreview">No image selected.</div>
+
+            <button type="submit">Save Image</button>
+        </form>
+
+        <p id="message"></p>
+
+
+    </div>
+
+    
+<script>
+    const storageKey = "portfolioHeroImage";
+
+    const fileInput = document.getElementById("heroFile");
+    const urlInput = document.getElementById("heroUrl");
+    const preview = document.getElementById("heroPreview");
+    const message = document.getElementById("message");
+    const form = document.getElementById("heroForm");
+
+    let selectedFileData = "";
+
+    function showPreview(source) {
+        preview.replaceChildren();
+
+        if (!source) {
+            preview.textContent = "No image selected.";
+            return;
+        }
+
+        const img = document.createElement("img");
+        img.src = source;
+        img.alt = "Hero image preview";
+
+        img.onerror = () => {
+            preview.textContent =
+                "Image could not load. Please check your photo or URL.";
+        };
+
+        preview.appendChild(img);
+    }
+
+    // Load the previously saved image.
+    const savedImage = localStorage.getItem(storageKey) || "";
+
+    if (savedImage) {
+        if (savedImage.startsWith("data:")) {
+            selectedFileData = savedImage;
+        } else {
+            urlInput.value = savedImage;
+        }
+
+        showPreview(savedImage);
+    }
+
+    // Select a JPG or PNG file.
+    fileInput.addEventListener("change", () => {
+        const file = fileInput.files[0];
+
+        if (!file) return;
+
+        const allowedTypes = ["image/jpeg", "image/png"];
+
+        if (!allowedTypes.includes(file.type)) {
+            message.textContent = "Please choose a JPG or PNG image.";
+            fileInput.value = "";
+            selectedFileData = "";
+            return;
+        }
+
+        // Avoid oversized images filling browser storage.
+        if (file.size > 2 * 1024 * 1024) {
+            message.textContent =
+                "Please choose an image smaller than 2 MB.";
+            fileInput.value = "";
+            selectedFileData = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = () => {
+            selectedFileData = reader.result;
+            urlInput.value = "";
+            showPreview(selectedFileData);
+            message.textContent = "Photo ready to save.";
+        };
+
+        reader.onerror = () => {
+            message.textContent = "Could not read this image.";
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    // Preview a URL when the user types one.
+    urlInput.addEventListener("input", () => {
+        fileInput.value = "";
+        selectedFileData = "";
+        showPreview(urlInput.value.trim());
+        message.textContent = "";
+    });
+
+    // Save the selected file or URL.
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const url = urlInput.value.trim();
+        const imageToSave = selectedFileData || url;
+
+        if (!imageToSave) {
+            message.textContent = "Choose a photo or enter an image URL.";
+            return;
+        }
+
+        if (url && !/^https?:\/\/\S+$/i.test(url)) {
+            message.textContent = "Please enter a valid image URL.";
+            return;
+        }
+
+        try {
+            localStorage.setItem(storageKey, imageToSave);
+            showPreview(imageToSave);
+            message.textContent = "Image saved successfully!";
+        } catch (error) {
+            message.textContent =
+                "Could not save the image. Try a smaller photo.";
+        }
+    });
+</script>
