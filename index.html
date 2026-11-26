@@ -5,6 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Portfolio</title>
     <link rel="stylesheet" href="style.css">
+        <style>
+        html.loading body { opacity: 0; }
+        body { transition: opacity 0.25s ease; }
+    </style>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var dark = localStorage.getItem("portfolio-theme") === "dark";
+                var colors = JSON.parse(localStorage.getItem("portfolioColors") || "{}");
+                var backgrounds = JSON.parse(localStorage.getItem("portfolioThemeBackgrounds") || "{}");
+
+                var bg = dark ? (backgrounds.dark || "#0b1120") : (backgrounds.light || "#ffffff");
+                var text = colors.text || "#f8fafc";
+                var accent = colors.accent || "#6366f1";
+
+                root.style.setProperty("--portfolio-bg", bg);
+                root.style.setProperty("--portfolio-text", text);
+                root.style.setProperty("--portfolio-accent", accent);
+                root.style.setProperty("--background", bg);
+                root.style.setProperty("--text", text);
+                root.style.setProperty("--accent", accent);
+                root.style.backgroundColor = bg;
+
+                if (!localStorage.getItem("portfolioThemeBackgrounds")) {
+                    root.classList.add("loading");
+                }
+            } catch (error) {}
+
+            setTimeout(function () {
+                root.classList.remove("loading");
+            }, 6000);
+        })();
+    </script>
 
 </head>
 <body>

@@ -83,7 +83,7 @@ export async function loadPublic(src) {
     pullAll(false),
     new Promise(resolve => setTimeout(resolve, 5000))
   ]);
-  addScript(src);
+  addScript(src, () => document.documentElement.classList.remove("loading"));
 }
 
 // ---------- ADMIN ----------
