@@ -72,7 +72,9 @@
     </div>
 
     
-<script>
+<script type="module">
+    import { ready } from "../firebase-sync.js";
+    await ready();
     const storageKey = "portfolioHeroImage";
 
     const fileInput = document.getElementById("heroFile");
