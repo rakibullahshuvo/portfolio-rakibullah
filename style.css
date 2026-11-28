@@ -91,7 +91,7 @@ a,
     background:
         radial-gradient(
             ellipse 42% 75% at 78% 58%,
-            color-mix(in srgb, var(--accent) 60%, transparent) 0%,
+            color-mix(in srgb, var(--accent) 30%, transparent) 0%,
             color-mix(in srgb, var(--accent) 20%, transparent) 55%,
             transparent 100%
         ),
