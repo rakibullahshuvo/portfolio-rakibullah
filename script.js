@@ -216,7 +216,9 @@ if ("IntersectionObserver" in window) {
             {
                 key: "email",
                 value: settings.email,
-                url: settings.email ? `mailto:${settings.email}` : ""
+                                url: settings.email
+                    ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(settings.email)}`
+                    : ""
             },
             {
                 key: "facebook",
@@ -246,10 +248,8 @@ if ("IntersectionObserver" in window) {
             link.title = icons[item.key].label;
             link.setAttribute("aria-label", icons[item.key].label);
 
-            if (item.key !== "email") {
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-            }
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
 
             const image = document.createElement("img");
             image.src = icons[item.key].icon;
@@ -747,7 +747,9 @@ if ("IntersectionObserver" in window) {
     }
 
     const urls = {
-        email: settings.email ? `mailto:${settings.email}` : "",
+        email: settings.email
+            ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(settings.email)}`
+            : "",
         facebook: settings.facebook || "",
         linkedin: settings.linkedin || "",
         whatsapp: settings.whatsapp
@@ -767,10 +769,8 @@ if ("IntersectionObserver" in window) {
         link.setAttribute("aria-label", item.label);
         link.style.background = item.color;
 
-        if (item.key !== "email") {
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-        }
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
 
         const image = document.createElement("img");
         image.src = `https://cdn.simpleicons.org/${item.icon}/ffffff`;
