@@ -1380,3 +1380,19 @@ a.contact-info-value:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* Readable text colors for each mode */
+body:not(.dark-mode) {
+    --portfolio-text: #0f172a !important;
+    --muted: #475569;
+}
+
+body.dark-mode {
+    --portfolio-text: #f8fafc !important;
+    --muted: #cbd5e1;
+}
+
+body a.btn-primary,
+body.dark-mode a.btn-primary {
+    color: #ffffff;
+}
