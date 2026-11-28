@@ -1640,7 +1640,7 @@ if (document.readyState === "loading") {
         email: document.getElementById("contactEmail"),
         facebook: document.getElementById("contactFacebook"),
         linkedin: document.getElementById("contactLinkedIn"),
-        whatsapp: document.getElementById("contactWhatsApp")
+        whatsapp: document.getElementById("contactWhatsApp"),
         location: document.getElementById("contactLocation")
     };
 
