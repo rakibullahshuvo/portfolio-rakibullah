@@ -726,3 +726,59 @@ if ("IntersectionObserver" in window) {
         }
     });
 })();
+
+/* FLOATING CONTACT BUTTONS */
+(() => {
+    const storageKey = "portfolioContactSettings";
+
+    const items = [
+        { key: "whatsapp", label: "WhatsApp", color: "#25D366", icon: "whatsapp" },
+        { key: "facebook", label: "Facebook", color: "#1877F2", icon: "facebook" },
+        { key: "linkedin", label: "LinkedIn", color: "#0A66C2", icon: "linkedin" },
+        { key: "email", label: "Email", color: "#EA4335", icon: "gmail" }
+    ];
+
+    let settings = {};
+
+    try {
+        settings = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    } catch (error) {
+        console.error("Could not load contact settings:", error);
+    }
+
+    const urls = {
+        email: settings.email ? `mailto:${settings.email}` : "",
+        facebook: settings.facebook || "",
+        linkedin: settings.linkedin || "",
+        whatsapp: settings.whatsapp
+            ? `https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`
+            : ""
+    };
+
+    const box = document.createElement("div");
+    box.className = "floating-contact";
+
+    items.forEach(item => {
+        if (!urls[item.key]) return;
+
+        const link = document.createElement("a");
+        link.href = urls[item.key];
+        link.title = item.label;
+        link.setAttribute("aria-label", item.label);
+        link.style.background = item.color;
+
+        if (item.key !== "email") {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+        }
+
+        const image = document.createElement("img");
+        image.src = `https://cdn.simpleicons.org/${item.icon}/ffffff`;
+        image.alt = "";
+
+        link.appendChild(image);
+        box.appendChild(link);
+    });
+
+    if (box.children.length) document.body.appendChild(box);
+})();

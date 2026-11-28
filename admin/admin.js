@@ -1628,12 +1628,39 @@ if (document.readyState === "loading") {
 })();
 
 
+/* CONTACT SETTINGS */
+(() => {
+    const form = document.getElementById("contactSettingsForm");
+    if (!form) return;
 
+    const storageKey = "portfolioContactSettings";
+    const message = document.getElementById("contactSettingsMessage");
 
+    const fields = {
+        email: document.getElementById("contactEmail"),
+        facebook: document.getElementById("contactFacebook"),
+        linkedin: document.getElementById("contactLinkedIn"),
+        whatsapp: document.getElementById("contactWhatsApp")
+    };
 
+    try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        Object.keys(fields).forEach(key => {
+            fields[key].value = saved[key] || "";
+        });
+    } catch (error) {
+        console.error("Could not load contact settings:", error);
+    }
 
+    form.addEventListener("submit", event => {
+        event.preventDefault();
 
+        const settings = {};
+        Object.keys(fields).forEach(key => {
+            settings[key] = fields[key].value.trim();
+        });
 
-
-
-
+        localStorage.setItem(storageKey, JSON.stringify(settings));
+        message.textContent = "Contact settings saved!";
+    });
+})();
