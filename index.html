@@ -25,7 +25,7 @@
         (function () {
             var root = document.documentElement;
             try {
-                var dark = localStorage.getItem("portfolio-theme") === "dark";
+                var dark = localStorage.getItem("portfolio-theme") !== "light";
                 var colors = JSON.parse(localStorage.getItem("portfolioColors") || "{}");
                 var backgrounds = JSON.parse(localStorage.getItem("portfolioThemeBackgrounds") || "{}");
 
@@ -54,6 +54,11 @@
 
 </head>
 <body>
+    <script>
+        if (localStorage.getItem("portfolio-theme") !== "light") {
+            document.body.classList.add("dark-mode");
+        }
+    </script>
 
     <header class="navbar">
         <a href="#home" class="logo">Rakib<span>Ullah</span></a>

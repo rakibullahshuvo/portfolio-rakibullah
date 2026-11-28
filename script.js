@@ -82,7 +82,7 @@ function setTheme(isDark) {
 
 // Load saved theme
 const savedTheme = localStorage.getItem("portfolio-theme");
-setTheme(savedTheme === "dark");
+setTheme(savedTheme !== "light");
 
 // Theme toggle button
 if (themeToggle) {
