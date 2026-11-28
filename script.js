@@ -782,3 +782,80 @@ if ("IntersectionObserver" in window) {
 
     if (box.children.length) document.body.appendChild(box);
 })();
+
+/* CONTACT SECTION: INFO CARD + MESSAGE FORM */
+(() => {
+    let settings = {};
+
+    try {
+        settings = JSON.parse(
+            localStorage.getItem("portfolioContactSettings") || "{}"
+        );
+    } catch (error) {
+        console.error("Could not load contact settings:", error);
+    }
+
+    function setInfo(id, text, href) {
+        const item = document.getElementById(id);
+        if (!item) return;
+
+        if (!text) {
+            item.hidden = true;
+            return;
+        }
+
+        const value = item.querySelector(".contact-info-value");
+        value.textContent = text;
+        if (href) value.href = href;
+        item.hidden = false;
+    }
+
+    const phone = (settings.whatsapp || "").replace(/\D/g, "");
+
+    setInfo("infoEmail", settings.email, settings.email ? `mailto:${settings.email}` : "");
+    setInfo("infoPhone", phone ? `+${phone}` : "", phone ? `tel:+${phone}` : "");
+    setInfo("infoLocation", settings.location, "");
+
+    const form = document.getElementById("contactForm");
+    if (!form) return;
+
+    const status = document.getElementById("contactFormStatus");
+    const button = form.querySelector("button[type='submit']");
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        button.disabled = true;
+        button.textContent = "Sending...";
+        status.textContent = "";
+        status.className = "contact-form-status";
+
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json"
+                },
+                body: JSON.stringify(Object.fromEntries(new FormData(form)))
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                form.reset();
+                status.textContent = "Thanks! Your message has been sent.";
+                status.classList.add("success");
+            } else {
+                throw new Error(result.message || "Failed");
+            }
+        } catch (error) {
+            status.textContent =
+                "Sorry, the message could not be sent. Please try again or email me directly.";
+            status.classList.add("error");
+        } finally {
+            button.disabled = false;
+            button.textContent = "Send Message";
+        }
+    });
+})();
