@@ -1396,3 +1396,10 @@ body a.btn-primary,
 body.dark-mode a.btn-primary {
     color: #ffffff;
 }
+#about p:not(.subtitle) {
+    white-space: pre-line;
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.8;
+    font-size: 17px;
+}

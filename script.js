@@ -348,7 +348,7 @@ if ("IntersectionObserver" in window) {
 
                 heading.textContent = item.title || "New Section";
 
-                let paragraph = element.querySelector(":scope > p");
+                let paragraph = element.querySelector(":scope > p:not(.subtitle)");
 
                 if (!paragraph) {
                     paragraph = document.createElement("p");
