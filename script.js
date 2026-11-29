@@ -859,3 +859,127 @@ if ("IntersectionObserver" in window) {
         }
     });
 })();
+
+/* CERTIFICATES SECTION: EDUCATION / PROFESSIONAL */
+(() => {
+    const KEY = "portfolioEducation";
+
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+
+    function safeURL(value) {
+        try {
+            const url = new URL(value, window.location.href);
+            if (url.protocol === "https:" || url.protocol === "http:") {
+                return url.href;
+            }
+        } catch {
+            // Ignore invalid URLs.
+        }
+        return "";
+    }
+
+    function initials(text) {
+        return String(text || "")
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 3)
+            .map(word => word[0])
+            .join("")
+            .toUpperCase();
+    }
+
+    function cardHTML(entry) {
+        const title = escapeHTML(entry.degree);
+        const institute = escapeHTML(entry.institute);
+        const years = [entry.yearFrom, entry.yearTo]
+            .filter(Boolean)
+            .map(escapeHTML)
+            .join(" – ");
+        const grade = entry.grade ? `CGPA ${escapeHTML(entry.grade)}` : "";
+        const note = entry.description ? escapeHTML(entry.description) : "";
+        const logoURL = safeURL(entry.logo || "");
+
+        const logo = logoURL
+            ? `<div class="cj-logo has-img">
+                   <img src="${escapeHTML(logoURL)}" alt="${institute} logo" loading="lazy">
+               </div>`
+            : `<div class="cj-logo">${escapeHTML(initials(entry.institute))}</div>`;
+
+        return `
+            <article class="cj-card">
+                ${logo}
+                <h4>${title}</h4>
+                <p class="cj-institute">${institute}</p>
+                ${note ? `<p class="cj-note">${note}</p>` : ""}
+                <div class="cj-footer">
+                    <span>${years}</span>
+                    <span>${grade}</span>
+                </div>
+            </article>
+        `;
+    }
+
+    function render() {
+        const educationBox = document.getElementById("cjEducation");
+        const professionalBox = document.getElementById("cjProfessional");
+        if (!educationBox || !professionalBox) return;
+
+        let entries = [];
+
+        try {
+            const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+            if (Array.isArray(saved)) entries = saved;
+        } catch (error) {
+            console.error("Could not load entries:", error);
+        }
+
+        function fill(box, list, emptyText) {
+            box.innerHTML = list.length
+                ? list.map(cardHTML).join("")
+                : `<p class="cj-empty">${emptyText}</p>`;
+        }
+
+        fill(
+            educationBox,
+            entries.filter(entry => entry.category !== "professional"),
+            "No education entries have been added yet."
+        );
+
+        fill(
+            professionalBox,
+            entries.filter(entry => entry.category === "professional"),
+            "No professional credentials have been added yet."
+        );
+    }
+
+    render();
+
+    const tabs = document.querySelectorAll(".cj-tab");
+    const subtitle = document.getElementById("cjSub");
+    const subtitles = {
+        education: "Academic milestones",
+        professional: "Skills and credentials"
+    };
+
+    tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            const target = tab.dataset.cj;
+
+            tabs.forEach(item => {
+                item.classList.toggle("active", item === tab);
+                item.setAttribute("aria-selected", String(item === tab));
+            });
+
+            document.getElementById("cjEducation").hidden = target !== "education";
+            document.getElementById("cjProfessional").hidden = target !== "professional";
+
+            if (subtitle) subtitle.textContent = subtitles[target];
+        });
+    });
+})();

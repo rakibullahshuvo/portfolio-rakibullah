@@ -154,7 +154,7 @@
 
         
         
-        <section id="certificates" class="certificates-section">
+                <section id="certificates" class="certificates-section">
             <div class="certificates-container">
 
                 <div class="certificates-heading">
@@ -166,87 +166,20 @@
                     </p>
                 </div>
 
-                <div class="certificate-tabs">
-                    <button class="certificate-tab active"
-                            type="button"
-                            data-category="education">
-                        <span class="tab-icon">🎓</span>
-                        <span class="tab-text">
-                            <strong>Education</strong>
-                            <small>Academic milestones</small>
-                        </span>
-                        <span class="tab-arrow">↗</span>
-                    </button>
-
-                    <button class="certificate-tab"
-                            type="button"
-                            data-category="professional">
-                        <span class="tab-icon">💼</span>
-                        <span class="tab-text">
-                            <strong>Professionalism</strong>
-                            <small>Skills &amp; credentials</small>
-                        </span>
-                        <span class="tab-arrow">↗</span>
-                    </button>
+                <div class="cj-switch" role="tablist">
+                    <button class="cj-tab active" type="button" role="tab"
+                            aria-selected="true" data-cj="education">Education</button>
+                    <button class="cj-tab" type="button" role="tab"
+                            aria-selected="false" data-cj="professional">Professional</button>
                 </div>
 
-                <div class="certificate-content active" id="education-content">
-                    <div class="gallery-heading">
-                        <h3>Academic Journey</h3>
-                        <span>01 / EDUCATION</span>
-                    </div>
+                <p class="cj-sub" id="cjSub">Academic milestones</p>
 
-                    <div class="certificate-grid" id="publicEducationGrid">
-                        <p>Loading education...</p>
-                    </div>
+                <div class="cj-grid" id="cjEducation">
+                    <p class="cj-empty">Loading...</p>
                 </div>
 
-                <div class="certificate-content" id="professional">
-                    <div class="gallery-heading">
-                        <h3>Professional Growth</h3>
-                        <span>02 / PROFESSIONAL</span>
-                    </div>
-
-                    <div class="certificate-grid">
-                        <article class="certificate-card">
-                            <div class="certificate-preview professional-preview">
-                                <span class="preview-icon">🏆</span>
-                                <span class="preview-label">
-                                    PROFESSIONAL CERTIFICATE
-                                </span>
-                                <h4>Professional Achievement</h4>
-                                <span class="preview-line"></span>
-                                <p>Your course or organization</p>
-                            </div>
-                            <div class="certificate-info">
-                                <div>
-                                    <h4>Your Professional Certificate</h4>
-                                    <p>Organization · Year</p>
-                                </div>
-                                <span class="certificate-number">01</span>
-                            </div>
-                        </article>
-
-                        <article class="certificate-card">
-                            <div class="certificate-preview professional-preview second">
-                                <span class="preview-icon">💻</span>
-                                <span class="preview-label">
-                                    SKILLS &amp; DEVELOPMENT
-                                </span>
-                                <h4>Technical Skills</h4>
-                                <span class="preview-line"></span>
-                                <p>Your course or organization</p>
-                            </div>
-                            <div class="certificate-info">
-                                <div>
-                                    <h4>Your Skills Certificate</h4>
-                                    <p>Organization · Year</p>
-                                </div>
-                                <span class="certificate-number">02</span>
-                            </div>
-                        </article>
-                    </div>
-                </div>
+                <div class="cj-grid" id="cjProfessional" hidden></div>
 
             </div>
         </section>

@@ -1403,3 +1403,161 @@ body.dark-mode a.btn-primary {
     line-height: 1.8;
     font-size: 17px;
 }
+
+/* Education / Professional switch */
+.cj-switch {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 14px;
+    padding: 4px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--portfolio-text) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--portfolio-text) 18%, transparent);
+}
+
+.cj-tab {
+    min-width: 150px;
+    padding: 12px 26px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--portfolio-text);
+    opacity: 0.7;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease, opacity 0.25s ease;
+}
+
+.cj-tab:hover {
+    opacity: 1;
+}
+
+.cj-tab.active {
+    background: var(--portfolio-accent);
+    color: #ffffff;
+    opacity: 1;
+}
+
+.cj-sub {
+    margin: 0 0 28px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--portfolio-text);
+    opacity: 0.7;
+}
+
+.cj-grid {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.cj-grid[hidden] {
+    display: none;
+}
+
+.cj-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--portfolio-text);
+    opacity: 0.7;
+}
+
+.cj-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    text-align: left;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--portfolio-text) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--portfolio-text) 15%, transparent);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.cj-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--portfolio-accent);
+}
+
+.cj-logo {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--portfolio-accent) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--portfolio-accent) 50%, transparent);
+    color: var(--portfolio-accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.cj-logo.has-img {
+    background: #ffffff;
+    padding: 5px;
+}
+
+.cj-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.cj-card h4 {
+    margin: 18px 0 6px;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    color: var(--portfolio-text);
+}
+
+.cj-institute {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--portfolio-text);
+    opacity: 0.7;
+}
+
+.cj-note {
+    margin: 10px 0 0;
+    font-size: 0.85rem;
+    color: var(--portfolio-text);
+    opacity: 0.6;
+}
+
+.cj-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid color-mix(in srgb, var(--portfolio-text) 15%, transparent);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--portfolio-accent);
+}
+
+.cj-card h4 + .cj-institute {
+    margin-bottom: 18px;
+}
+
+@media (max-width: 700px) {
+    .cj-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cj-switch {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .cj-tab {
+        flex: 1;
+        min-width: 0;
+        padding: 12px 16px;
+    }
+}
